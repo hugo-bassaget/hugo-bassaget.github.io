@@ -1,0 +1,326 @@
+<!DOCTYPE HTML>
+<!--
+	Miniport by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>BASSAGET Hugo</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&display=swap" />
+		<style>
+			/* ============================================================
+			   Améliorations esthétiques — le style Miniport d'origine est conservé
+			   ============================================================ */
+
+			/* Texte un peu plus lisible (graisse normale, gris plus soutenu) */
+			body, input, textarea, select { font-weight: 400; color: #6f6f6f; }
+			.wrapper.style4 { color: #b0b0b0; }
+			a:focus-visible { outline: 2px solid #43B3E0; outline-offset: 3px; }
+			.button:focus-visible { outline: 2px solid #43B3E0; outline-offset: 3px; }
+
+			/* Titres de section : petit trait rose (même bleu que les boutons) */
+			.wrapper.style2 h2:after, .wrapper.style3 h2:after {
+				content: ''; display: block; width: 3em; height: 3px; border-radius: 3px;
+				background: #43B3E0; margin: 0.6em auto 0 auto;
+			}
+
+			/* Icônes des encadrés : bleu du modèle à la place du rose */
+			.icon.featured { color: #43B3E0; }
+
+			/* Accueil */
+			#Accueil .row { align-items: center; }
+			#Accueil p { max-width: 34em; margin-left: auto; margin-right: auto; line-height: 1.9; }
+			#Accueil .image.fit { max-width: 24em; margin: 0 auto; }
+			#Accueil .image.fit img { border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); }
+
+			/* Encadrés : même taille dans une rangée */
+			.row.equal-boxes > [class*="col-"] { display: flex; }
+			.row.equal-boxes > [class*="col-"] > .box { width: 100%; display: flex; flex-direction: column; }
+
+			/* Portfolio : grille dont toutes les lignes ont la même hauteur */
+			.row.equal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+			.row.equal-grid > [class*="col-"] { width: auto; max-width: none; }
+
+			/* Encadrés : léger effet au survol */
+			.box { transition: transform .2s ease-in-out, box-shadow .2s ease-in-out; }
+			.box:hover {
+				transform: translateY(-3px);
+				box-shadow: inset 0px 0px 0px 1px rgba(0, 0, 0, 0.15), 0px 8px 18px 0px rgba(0, 0, 0, 0.14);
+			}
+			.box p { font-size: 0.92em; line-height: 1.7; margin-bottom: 0; }
+
+			/* Portfolio : image dans un cadre de hauteur fixe, bien centrée */
+			.box.style2 { padding: 0 1.75em 1.75em 1.75em; overflow: hidden; }
+			.box.style2 .image.featured {
+				position: static; left: 0; top: 0; width: auto; height: 13em; flex-shrink: 0;
+				margin: 0 -1.75em 1.5em -1.75em; padding: 1.25em;
+				background: #fff; border-bottom: 1px solid #ececec;
+			}
+			.box.style2 .image.featured img { width: 100%; height: 100%; object-fit: contain; }
+			.box.style2 h3 { font-size: 1.2em; line-height: 1.3; margin-bottom: 0.4em; }
+
+			/* Contact */
+			ul.social li a:before { color: #d6d6d6 !important; }
+			ul.social li a.fa-envelope, ul.social li a.fa-phone { background-color: #43B3E0; }
+			.wrapper.style4 .lead { margin: 2em 0 0 0; }
+			.places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5em 2em; margin-top: 2.5em; }
+			.place { display: flex; flex-direction: column; }
+			.place h3 { margin-bottom: 0.25em; }
+			.place p { margin-bottom: 1em; }
+			.copains { margin-top: 3em; }
+			.copains p { margin-bottom: 0; line-height: 1.8; }
+			.wrapper.style4 iframe {
+				display: block; margin: 0 auto; width: 100%; max-width: 100%; height: 300px; margin-top: auto;
+				border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+			}
+			#copyright { color: #9a9a9a; }
+
+			/* Projet tutoré : carte large avec logo + captures d'écran */
+			.row.project-row { margin-top: 0; }
+			.box.style2.box-project { padding: 1.5em 1.5em 2em 1.5em; }
+			.project-visuals { display: grid; grid-template-columns: 1.2fr 2fr 2fr; gap: 1em; height: 15em; margin-bottom: 1.75em; }
+			.project-visuals a {
+				display: block; position: relative; overflow: hidden;
+				background: #fff; border: 1px solid #e3e3e3; border-radius: 6px;
+				transition: border-color .2s ease-in-out;
+			}
+			.project-visuals a:hover { border-color: #43B3E0; }
+			.project-visuals img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+			.project-visuals a.logo img { object-fit: contain; padding: 0.75em; }
+			.project-visuals .cap {
+				position: absolute; left: 0.6em; bottom: 0.6em; padding: 0.25em 0.75em;
+				background: rgba(40, 40, 40, 0.82); color: #fff; border-radius: 999px;
+				font-size: 0.75em; font-weight: 600; line-height: 1.4;
+			}
+			.box-project h3 { font-size: 1.2em; line-height: 1.3; margin-bottom: 0.4em; }
+			.box-project p { max-width: 46em; margin-left: auto; margin-right: auto; }
+
+			/* Tablette / mobile */
+			@media screen and (max-width: 980px) {
+				.row.equal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+			}
+			@media screen and (max-width: 736px) {
+				.row.equal-grid { grid-template-columns: minmax(0, 1fr); }
+				.places { grid-template-columns: minmax(0, 1fr); }
+				.row.equal-boxes:not(.equal-grid) { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+				.row.equal-boxes:not(.equal-grid) > [class*="col-"] { width: auto; }
+				.box.style2 .image.featured { height: 11em; }
+				.project-visuals { grid-template-columns: repeat(2, minmax(0, 1fr)); height: auto; }
+				.project-visuals a { height: 11em; }
+				.project-visuals a.logo { grid-column: 1 / -1; }
+				#nav a { font-size: 0.88em; padding: 0 0.5em; }
+			}
+
+			/* Respect des préférences d'animation réduite */
+			@media (prefers-reduced-motion: reduce) {
+				.box { transition: none; }
+				.box:hover { transform: none; }
+			}
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Nav -->
+			<nav id="nav">
+				<ul class="container">
+					<li><a href="#Accueil">Accueil</a></li>
+					<li><a href="#Mes compétences">Mes compétences</a></li>
+					<li><a href="#portfolio">Mon portfolio</a></li>
+					<li><a href="#contact">Contacts</a></li>
+				</ul>
+			</nav>
+
+		<!-- Home -->
+			<article id="Accueil" class="wrapper style1">
+				<div class="container">
+					<div class="row">
+						<div class="col-4 col-5-large col-12-medium">
+							<span class="image fit"><img src="images/pic00.jpg" alt="Portrait de Hugo Bassaget" /></span>
+						</div>
+						<div class="col-8 col-7-large col-12-medium">
+							<header>
+								<h1>Bonjour, je suis </br></br><strong>BASSAGET Hugo</strong>.</h1>
+							</header>
+							<p> J'ai 19 ans et je suis en 2ème année de BUT Techniques de Commercialisation en alternance chez Montpellier Utilitaires </br>
+							Je souhaite devenir conseiller commercial dans le secteur automobile, un domaine qui allie ma passion pour l’automobile et mes études dans le commerce.
+							</br> Si vous voulez en apprendre un peu plus sur moi, vous êtes au bon endroit ! Bon voyage !</p>
+							<a href="#Mes compétences" class="button large scrolly">Mes compétences</a>
+						</div>
+					</div>
+				</div>
+			</article>
+
+		<!-- Work -->
+			<article id="Mes compétences" class="wrapper style2">
+				<div class="container">
+					<header>
+						<h2>Ici, vous retrouverez mon expérience.</h2>
+						<p>Si vous voulez consultez mon CV et ma lettre de motivations, vous êtes au bon endroit.</p>
+					</header>
+					<div class="row aln-center equal-boxes">
+						<div class="col-4 col-6-medium col-12-small">
+							<section class="box style1">
+								<span class="icon featured fa-comments"></span>
+								<h3>Mon CV</h3>
+								<p> Visionnez <a href="cv bassaget hugo.pdf"> Mon CV </a></p>
+							</section>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<section class="box style1">
+								<span class="icon solid featured fa-file-alt"></span>
+								<h3>Ma lettre de motivations</h3>
+								<p>La motivation est essentielle pour moi. Regardez, vous verrez ! </br><a href="lettre de motivations bassaget hugo.pdf"> Ma lettre de motivations </a></p>
+							</section>
+						</div>
+					</div>
+					<footer>
+						<p>Maintenant, prenez un petit moment pour visonner mon Portfolio</p>
+						<a href="#portfolio" class="button large scrolly">Mon Portfolio</a>
+					</footer>
+				</div>
+			</article>
+
+		<!-- Portfolio -->
+			<article id="portfolio" class="wrapper style3">
+				<div class="container">
+					<header>
+						<h2>Ici, vous retrouverez certaines de mes réalisations sur différents supports</h2>
+						
+					</header>
+					<div class="row equal-boxes equal-grid">
+						<div class="col-4 col-6-medium col-12-small">
+							<article class="box style2">
+								<a href="projet_gimp.jpg" class="image featured"><img src="images/logo_gimp.jpg" alt="GIMP" /></a>
+								<h3><a href="projet_gimp.jpg">Une réalisation GIMP</a></h3>
+								<p>Retouche d’images, détourage et gestion des calques, composition visuelle et création de supports de communication.</p>
+							</article>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<article class="box style2">
+								<a href="excel.jpg" class="image featured"><img src="images/logo_excel.png" alt="logo excel" /></a>
+								<h3><a href="excel.png">Tableau dynamique croisé réalisé sur Excel</a></h3>
+								<p>Création de tableaux croisés dynamiques, tri et analyse de données, formules de calcul et mise en forme claire des résultats.</p>
+							</article>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<article class="box style2">
+								<a href="sae marketing.pdf" class="image featured"><img src="images/pic01.jpg" alt="logo Veuve Clicquot" /></a>
+								<h3><a href="sae marketing.pdf">SAE marketing du semestre 2 de BUT TC</a></h3>
+								<p>Études de marché qualitative et quantitative, conception d’un questionnaire, analyse des résultats, recommandations marketing et travail en équipe.</p>
+							</article>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<article class="box style2">
+								<a href="rapportstage.pdf" class="image featured"><img src="images/ford.png" alt="Rapport de stage chez Ford" /></a>
+								<h3><a href="rapportstage.pdf">Stage réalisé en 1ère année de BUT</a></h3>
+								<p>Découverte du métier de commercial auto, livraison de véhicules, rendez-vous clients et organisation d'un showroom.</p>
+							</article>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<article class="box style2">
+								<a href="le ciblage marketing.pdf" class="image featured"><img src="images/logo_canva.png" alt="logo Canva" /></a>
+								<h3><a href="le ciblage marketing.pdf">Un exemple d'un diaporama sur Canva qui peut vous instruire sur le marketing</a></h3>
+								<p>Synthèse et conception d’un diaporama clair avec Canva sur le ciblage marketing.</p>
+							</article>
+						</div>
+						<div class="col-4 col-6-medium col-12-small">
+							<article class="box style2">
+								<a href="html.png" class="image featured"><img src="images/logo notepad.png" alt="logo Note Pad ++" /></a>
+								<h3><a href="html.png">Une création HTML, ça peut vous rappelez quelque chose...</a></h3>
+								<p>Structuration d’une page en HTML5, mise en forme en CSS, création et personnalisation d’un site web avec Notepad++.</p>
+							</article>
+						</div>
+					</div>
+
+					<!--
+						PROJET TUTORÉ — RUN4SLA
+						Le site internet de l'association a été réalisé en groupe, mais il n'est pas encore publié :
+						c'est pourquoi seules quelques images sont présentées pour le moment
+						(le logo + 2 captures d'écran : page d'accueil et page boutique).
+						À compléter plus tard : lien vers le site en ligne et visuels supplémentaires.
+						Images utilisées : images/run4sla_logo.png, images/run4sla_accueil.jpg, images/run4sla_boutique.jpg
+					-->
+					<div class="row project-row">
+						<div class="col-12">
+							<article class="box style2 box-project">
+								<div class="project-visuals">
+									<a href="images/run4sla_logo.png" class="logo"><img src="images/run4sla_logo.png" alt="Logo de l’association Run4SLA" /></a>
+									<a href="images/run4sla_accueil.jpg"><img src="images/run4sla_accueil.jpg" alt="Page d’accueil du site Run4SLA" /><span class="cap">Accueil</span></a>
+									<a href="images/run4sla_boutique.jpg"><img src="images/run4sla_boutique.jpg" alt="Page boutique du site Run4SLA" /><span class="cap">Boutique</span></a>
+								</div>
+								<h3>Projet tutoré : le site internet de l’association Run4SLA</h3>
+								<p>Conception du site de l’association (accueil, présentation, courses, dons, boutique et contact), en équipe et en lien avec l’association. Compétences développées : travail en groupe, prise en compte des besoins d’un client, conception web et cohérence de l’identité visuelle.</p>
+							</article>
+						</div>
+					</div>
+					<footer>
+						<p>Maintenant que vous en savez un peu plus sur moi</p>
+						<a href="#contact" class="button large scrolly">Prenons contact</a>
+					</footer>
+				</div>
+			</article>
+
+		<!-- Contact -->
+			<article id="contact" class="wrapper style4">
+				<div class="container medium">
+
+					<h3>Nous pouvons échanger par:</h3>
+					<ul class="social">
+						<li><a href="https://www.linkedin.com/in/hugo-bassaget-b047873a0/" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+						<li><a href="mailto:hugo.bassaget@yahoo.com" class="icon solid fa-envelope"><span class="label">E-mail</span></a></li>
+						<li><a href="tel:+33768311552" class="icon solid fa-phone"><span class="label">Téléphone</span></a></li>
+						<!--
+						<li><a href="#" class="icon solid fa-rss"><span>RSS</span></a></li>
+						<li><a href="#" class="icon brands fa-instagram"><span>Instagram</span></a></li>
+						<li><a href="#" class="icon brands fa-foursquare"><span>Foursquare</span></a></li>
+						<li><a href="#" class="icon brands fa-skype"><span>Skype</span></a></li>
+						<li><a href="#" class="icon brands fa-soundcloud"><span>Soundcloud</span></a></li>
+						<li><a href="#" class="icon brands fa-youtube"><span>YouTube</span></a></li>
+						<li><a href="#" class="icon brands fa-blogger"><span>Blogger</span></a></li>
+						<li><a href="#" class="icon brands fa-flickr"><span>Flickr</span></a></li>
+						<li><a href="#" class="icon brands fa-vimeo"><span>Vimeo</span></a></li>
+						-->
+					</ul>
+					<p class="lead"> Egalement, vous pouvez me retrouver à l'école ou à l'entreprise selon les jours de la semaine</p>
+
+					<div class="places">
+						<div class="place">
+							<h3>Mon école</h3>
+							<p> IUT de Montpellier</p>
+							<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2748.499606355127!2d3.848089311400466!3d43.63533925346604!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12b6aec3fc4072d7%3A0x1a1585a408bcfed4!2sIUT%20Montpellier!5e1!3m2!1sfr!2sfr!4v1795113920933!5m2!1sfr!2sfr" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+						</div>
+						<div class="place">
+							<h3>Mon entreprise pour l'alternance</h3>
+							<p> Volkswagen Montpellier Utilitaires </p>
+							<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2747.667063318615!2d3.9949532758406416!3d43.653538652409594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12b6a15aba9e1d4b%3A0x6a23c4816f421273!2sMontpellier%20Utilitaires%20Volkswagen%20Baillargues!5e1!3m2!1sfr!2sfr!4v1796317815791!5m2!1sfr!2sfr" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+						</div>
+					</div>
+
+					<div class="copains">
+						<h4>Les sites des copains</h4>
+						<p>Visionnez:<br /> <a href="https://dulucjade-iut.github.io/index.html"> Le site de Jade Duluc</a></p>
+					</div>
+
+					<hr />
+					<footer>
+						<ul id="copyright">
+							<li>&copy; BASSAGET Hugo.Tous droits réservés.</li><li>Design by: <a href="http://html5up.net">HTML5 UP</a></li>
+						</ul>
+					</footer>
+				</div>
+			</article>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
